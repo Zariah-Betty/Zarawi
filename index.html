@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zarawi | Trade with discipline</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2EADA;--card:#FBF7EE;--ink:#4a3027;--mute:#8a7866;--line:#e3d8c1;--g:#6B8E5A;--gl:#e6ecd9;--r:#b3261e;--rl:#f6dedb;--a:#8F5429;--gold:#d8b98c;--beige:#d9cdb2;--pos:#2f7a4f}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,.logo{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:34px;margin-bottom:22px;color:#5B3A2E}h2{font-size:20px;margin-bottom:14px;color:#5B3A2E}
+small,.mute{color:var(--mute);font-size:12.5px;letter-spacing:.02em}
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,#3f271f,#5B3A2E);color:#e3d8c3;padding:30px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:3px}
+.logo{padding:0 14px 26px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.14)}.logo b{font:600 28px/1 Fraunces,Georgia,serif;letter-spacing:.04em;color:#fff}
+aside a{padding:11px 14px;border-radius:10px;cursor:pointer;font-weight:500;border-left:3px solid transparent;transition:.2s}
+aside a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside a.on{background:rgba(255,255,255,.13);color:#fff;border-left-color:var(--gold)}
+aside .out{margin-top:auto;font-size:13px;opacity:.7}
+main{padding:0 44px 48px;max-width:1180px;width:100%}
+.banner{margin:0 -44px 32px;padding:13px 44px;font-weight:500;background:linear-gradient(90deg,var(--gl),var(--bg));color:var(--g);font-size:13.5px;border-bottom:1px solid var(--line)}
+.banner.lock{background:linear-gradient(90deg,#b3261e,#8f1d17);color:#fff;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px;margin-bottom:18px}
+.card{background:var(--card);border-radius:18px;padding:24px;margin-bottom:18px;box-shadow:0 1px 2px rgba(91,58,46,.05),0 12px 32px -12px rgba(91,58,46,.2);border:1px solid var(--line)}
+.grid .card{margin:0;position:relative;overflow:hidden}
+.grid .card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--a),var(--gold))}
+.card b{display:block;font:600 27px Fraunces,Georgia,serif;margin-top:6px;color:#5B3A2E}
+.pos{color:var(--pos)!important}.neg{color:var(--r)!important}
+.bar{height:7px;background:var(--line);border-radius:9px;margin:14px 0 6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:width .5s}
+form{display:grid;gap:16px;max-width:480px}label{display:grid;gap:6px;font-weight:600;font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+input,select,textarea{font:400 15px Inter,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);padding:12px 14px;border:1px solid var(--beige);border-radius:11px;background:var(--card);width:100%;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 4px rgba(91,58,46,.14)}
+.btn{font:600 14px Inter,sans-serif;letter-spacing:.02em;background:linear-gradient(135deg,#7a9e68,#587a47);color:#fff;border:0;border-radius:11px;padding:13px 22px;cursor:pointer;box-shadow:0 6px 16px -6px rgba(91,58,46,.55);transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.alt{background:var(--mute);box-shadow:none}.btn.sm{padding:7px 14px;font-size:12.5px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--a);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+th,td{padding:13px 10px;border-bottom:1px solid var(--line)}tr:hover td{background:var(--bg)}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600;background:var(--gl);color:var(--mute)}
+.pill.ok{background:var(--gl);color:var(--g)}.pill.bad{background:var(--rl);color:var(--r)}
+.tabs{display:flex;gap:8px;margin-bottom:20px}.tabs .btn{background:var(--card);color:var(--ink);box-shadow:none;border:1px solid var(--beige);text-transform:capitalize}.tabs .btn.on{background:var(--g);color:#fff;border-color:var(--g)}
+.msg{border-left:3px solid var(--a);padding:8px 16px;background:var(--gl);border-radius:0 12px 12px 0}
+.foot{margin-top:36px;font-size:12px;color:var(--mute);padding-top:16px;border-top:1px solid var(--line)}
+#toasts{position:fixed;right:20px;bottom:20px;display:grid;gap:10px;z-index:9;max-width:350px}
+.toast{background:#3f271f;color:#fff;padding:14px 18px;border-radius:14px;font-size:14px;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);border-left:3px solid var(--gold)}
+.toast.err{background:var(--r);border-left-color:#fff}.toast.sim{background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--g)}.toast.sim small{display:block;font-weight:700;color:var(--g);letter-spacing:.1em;margin-bottom:2px}
+.mb{position:fixed;inset:0;background:rgba(91,58,46,.6);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:8;padding:16px}
+.mc{max-width:450px;width:100%;display:grid;gap:14px;margin:0}
+.auth{display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh}
+.hero{background:radial-gradient(circle at 15% 10%,#7a4e3d 0,#5B3A2E 55%,#33201a 100%);color:#fff;padding:70px;display:flex;flex-direction:column;justify-content:center;gap:20px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-140px;bottom:-140px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.28);box-shadow:0 0 0 50px rgba(255,255,255,.05),0 0 0 100px rgba(255,255,255,.03)}
+.hero h1{font-size:50px;line-height:1.08;margin:0;color:#fff}.hero h1::after{content:"";display:block;width:64px;height:3px;background:var(--gold);margin-top:24px}
+.hero p{color:#e3d8c3;max-width:430px;font-size:16px}.hero .logo{padding:0;border:0;margin:0}.hero .logo b{font-size:34px}
+.pane{display:grid;place-items:center;padding:34px;background:var(--bg)}.pane form{width:100%;max-width:none}.pane h1{font-size:32px}
+.link{color:var(--g);cursor:pointer;font-weight:600}
+@media(max-width:800px){.app,.auth{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px}aside .logo{width:100%;padding:0 8px 10px;border:0}aside .out{margin:0}main{padding:0 16px 30px}.banner{margin:0 -16px 22px;padding:12px 16px}.hero{padding:36px}.hero h1{font-size:34px}}
+body{background:linear-gradient(180deg,#F2EADA,#E6DBC3) fixed}
+aside{background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.16),transparent 45%),linear-gradient(180deg,#3f271f,#5B3A2E)}
+aside a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:12px;background:var(--gold);opacity:.75}
+main h1::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:12px;background:linear-gradient(90deg,#8F5429,#E3D8C3)}
+.banner{background:linear-gradient(90deg,#E3D8C3,var(--bg));color:#5B3A2E}.banner.lock{background:linear-gradient(90deg,#b3261e,#8f1d17);color:#fff}
+.card{border-top:3px solid var(--a)}
+.grid .card{border:0;color:#fff}.grid .card::before{display:none}
+.grid .card small{color:rgba(255,255,255,.8)}.grid .card b{color:#fff}
+.grid .card:nth-child(1){background:linear-gradient(135deg,#5B3A2E,#7a5141)}
+.grid .card:nth-child(2){background:linear-gradient(135deg,#6B8E5A,#87a875)}
+.grid .card:nth-child(3){background:linear-gradient(135deg,#8F5429,#b06f3c)}
+.grid .card:nth-child(4){background:#E3D8C3}.grid .card:nth-child(4) small{color:#7a6551}.grid .card:nth-child(4) b{color:#5B3A2E}
+.grid .card:nth-child(4) .bar{background:rgba(255,255,255,.6)}
+.grid .card:nth-child(-n+3) .pos,.grid .card:nth-child(-n+3) .neg{color:#fff!important}
+.grid .card:nth-child(-n+3) .pos::before{content:"\25B2 ";font-size:.55em;vertical-align:middle}
+.grid .card:nth-child(-n+3) .neg::before{content:"\25BC ";font-size:.55em;vertical-align:middle}
+th{background:var(--gl);color:#5B3A2E;padding:11px 10px}th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+tr:nth-child(even) td{background:#F8F2E4}tr:hover td{background:var(--gl)}
+.hero::before{display:none}
+.deco{position:absolute;right:56px;bottom:56px;display:grid;grid-template-columns:repeat(2,130px);border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 22px 44px -14px rgba(0,0,0,.6)}.deco i{height:130px}.deco i:nth-child(n+5){display:none}.deco i:nth-child(1){background:#6B8E5A}.deco i:nth-child(2){background:#4a2f25}.deco i:nth-child(3){background:#E3D8C3}.deco i:nth-child(4){background:#8F5429}
+@media(max-width:1100px){.deco{display:none}}
+html{scroll-behavior:smooth}.site{background:var(--bg)}
+.nv{position:sticky;top:0;z-index:5;background:rgba(242,234,218,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nvi{max-width:1180px;margin:auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.nv .logo{padding:0;border:0;margin:0}.nv .logo b{color:#5B3A2E;font-size:27px}
+.nl{display:flex;align-items:center;gap:26px}.nl a{color:#5B3A2E;font-weight:500;text-decoration:none;font-size:14px}.nl a:hover{color:#8F5429}
+.btn.rust{background:linear-gradient(135deg,#b06f3c,#8F5429)}
+.hr{position:relative;overflow:hidden;background:radial-gradient(circle at 12% 0,#7a4e3d,#5B3A2E 45%,#33201a);color:#fff}
+.hr::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:#6B8E5A;opacity:.38;right:-170px;top:-190px}
+.hr::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#8F5429;opacity:.45;left:-110px;bottom:-150px}
+.hri{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;max-width:1180px;margin:auto;padding:84px 32px 100px}
+.kick{display:inline-block;background:rgba(227,216,195,.12);color:#E3D8C3;border:1px solid rgba(227,216,195,.3);padding:6px 15px;border-radius:99px;font-size:12px;letter-spacing:.14em;font-weight:600}
+.hr h1{font-size:58px;line-height:1.05;margin:20px 0;color:#F2EADA}.hr h1 em{color:#e0a56f;font-style:italic}
+.hr p{color:#E3D8C3;font-size:17px;max-width:490px}
+.chips{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}.chips span{padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600}
+.chips span:nth-child(1){background:#6B8E5A;color:#fff}.chips span:nth-child(2){background:#8F5429;color:#fff}.chips span:nth-child(3){background:#E3D8C3;color:#5B3A2E}
+.authc{background:#FBF7EE;color:#4a3027;border-radius:24px;padding:34px;border-top:5px solid #8F5429;box-shadow:0 32px 64px -20px rgba(0,0,0,.65)}
+.authc h2{font-size:27px;margin-bottom:18px;color:#5B3A2E}.authc form{max-width:none}
+.stats{background:#6B8E5A}.sti{max-width:1180px;margin:auto;padding:34px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.sti b{display:block;font:600 34px Fraunces,Georgia,serif;color:#fff}.sti span{color:#E6EDDA;font-size:12px;letter-spacing:.12em}
+.sec{max-width:1180px;margin:auto;padding:84px 32px 20px}.sec h2{font-size:38px;text-align:center;margin-bottom:8px}.sec>p{text-align:center;color:var(--mute);margin-bottom:44px}
+.ft{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ft>div{border-radius:22px;padding:28px 24px;min-height:260px;box-shadow:0 18px 36px -18px rgba(51,32,26,.5);color:#fff}
+.ft>div:nth-child(1){background:#6B8E5A}.ft>div:nth-child(2){background:#5B3A2E}.ft>div:nth-child(3){background:#8F5429}.ft>div:nth-child(4){background:#E3D8C3;color:#5B3A2E}
+.ft i{font:600 54px Fraunces,Georgia,serif;opacity:.3;font-style:normal;display:block}.ft h3{font:600 21px Fraunces,Georgia,serif;margin:10px 0}.ft p{font-size:14px;opacity:.92}
+.how{background:#E3D8C3;margin-top:70px}.hwi{max-width:1180px;margin:auto;padding:72px 32px}.hwi h2{text-align:center;font-size:36px}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px;text-align:center}
+.stp em{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;margin:0 auto 16px;font:600 26px Fraunces,Georgia,serif;color:#fff;font-style:normal}
+.stp>div:nth-child(1) em{background:#6B8E5A}.stp>div:nth-child(2) em{background:#5B3A2E}.stp>div:nth-child(3) em{background:#8F5429}
+.stp h3{font:600 20px Fraunces,Georgia,serif;color:#5B3A2E;margin-bottom:6px}.stp p{color:#7a6551;font-size:14px}
+.ftr{background:#33201a;color:#c9bca4;text-align:center;padding:34px 20px;font-size:13px}
+@media(max-width:900px){.hri{grid-template-columns:1fr;padding:48px 20px 60px;gap:36px}.ft{grid-template-columns:1fr 1fr}.sti{grid-template-columns:1fr 1fr}.stp{grid-template-columns:1fr}.hr h1{font-size:40px}.nl a{display:none}.nvi{padding:12px 16px}}
+aside a{display:flex;align-items:center;gap:12px}aside a::before{display:none}aside a svg{flex:none;opacity:.9}
+.sn{display:grid;gap:3px}
+.me{display:flex;gap:11px;align-items:center;margin-top:auto;padding:14px;border-radius:14px;background:rgba(255,255,255,.08)}
+.me b{color:#fff;font-size:14px;font-weight:600;display:block}.me small{color:#d6c8ae}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 18px Fraunces,Georgia,serif;color:#fff;background:linear-gradient(135deg,#b06f3c,#8F5429)}
+aside .out{margin-top:6px}
+.mn{min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 36px;flex-wrap:wrap}
+.cp{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600;background:#E3D8C3;color:#5B3A2E}
+.chip.lock{background:#b3261e;color:#fff}.chip.alt{background:#8F5429;color:#fff}
+.cont{padding:0 36px 8px}.mn .foot{margin:30px 36px 36px}
+.ph{margin:4px 0 24px}.ph h1{margin:0 0 4px}.ph p{color:var(--mute)}
+.wel{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:20px;border-radius:26px;padding:36px 40px;margin-bottom:22px;color:#fff;background:radial-gradient(circle at 10% 0,#7a4e3d,#5B3A2E 50%,#33201a);box-shadow:0 24px 50px -22px rgba(51,32,26,.7)}
+.wel::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#6B8E5A;opacity:.35;right:-90px;top:-150px}
+.wel::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#8F5429;opacity:.45;left:38%;bottom:-150px}
+.wel>*{position:relative;z-index:1}.wel small{color:#E3D8C3;letter-spacing:.16em;font-weight:600}
+.wel h1{font-size:38px;margin:6px 0 8px;color:#F2EADA}.wel p{color:#E3D8C3;max-width:440px}
+.qa{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.btn.ghost{background:rgba(255,255,255,.14);box-shadow:none;border:1px solid rgba(255,255,255,.32)}
+.ring{position:relative;width:150px;height:150px;flex:none}.ring svg{width:100%}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font:600 30px Fraunces,Georgia,serif;color:#fff}.ring small{font-size:11px;letter-spacing:.04em;font-weight:400}
+.two{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start;margin-bottom:18px}.two>.card{margin:0}
+.tip{border-radius:20px;padding:26px;color:#fff}.tip h3{font:600 20px Fraunces,Georgia,serif;margin-bottom:8px}.tip p{font-size:14px;opacity:.93}
+.tip.olive{background:linear-gradient(135deg,#6B8E5A,#587a47)}.tip.rust{background:linear-gradient(135deg,#8F5429,#b06f3c)}.tip.choco{background:linear-gradient(135deg,#5B3A2E,#7a5141)}.tip.beige{background:#E3D8C3;color:#5B3A2E}
+@media(max-width:900px){.wel{flex-direction:column;align-items:flex-start}.two{grid-template-columns:1fr}.cont,.top{padding-left:16px;padding-right:16px}.mn .foot{margin:24px 16px}.sn{display:flex;flex-wrap:wrap}.me{display:none}}
+aside{overflow:hidden}
+aside::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#6B8E5A;opacity:.22;left:-120px;top:-110px}
+aside::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#8F5429;opacity:.28;right:-170px;bottom:-120px}
+aside>*{position:relative;z-index:1}
+aside .logo::after{content:"";display:block;height:4px;width:76px;margin-top:14px;border-radius:4px;background:linear-gradient(90deg,#6B8E5A 25%,#8F5429 25% 50%,#E3D8C3 50% 75%,#b06f3c 75%)}
+.gl{font-size:10.5px;letter-spacing:.18em;color:#b3a283;padding:18px 14px 6px;font-weight:600}
+aside a{padding:7px 10px;border-left:0}
+.ic{position:relative;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.ic::before{content:"";position:absolute;inset:0;border-radius:11px;background:var(--c);opacity:.3;transition:.2s}
+.ic svg{position:relative}aside a:hover .ic::before{opacity:.55}
+aside a.on{background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.03));box-shadow:inset 3px 0 0 #E3D8C3}
+aside a.on .ic::before{opacity:1}aside a.on .ic{box-shadow:0 8px 18px -6px var(--c)}
+#n-sub.on .ic{color:#5B3A2E}
+.lim{margin-top:auto;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.lim small{color:#d6c8ae;letter-spacing:.14em;font-size:10.5px;font-weight:600}.lim b{display:block;color:#fff;font-size:13.5px;margin:4px 0 10px;font-weight:600}
+.lb{height:7px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.lb i{display:block;height:100%;width:0;border-radius:9px;transition:width .6s,background .3s}
+.me{margin-top:12px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.05))}
+aside .out{margin-top:6px;padding:10px 14px}
+@media(max-width:900px){.gl,.lim{display:none}aside a{padding:6px 10px}}
+aside{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+aside .logo{padding-bottom:18px}.gl{padding:12px 14px 4px}aside a{padding:5px 10px}.ic{width:32px;height:32px}.lim{padding:12px 14px}.me{padding:11px 12px}
+aside .out{display:flex;justify-content:center;gap:9px;margin-top:8px;padding:11px;border-radius:12px;background:linear-gradient(135deg,#b06f3c,#8F5429);color:#fff;font-weight:600;flex:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+aside .out:hover{filter:brightness(1.1);background:linear-gradient(135deg,#b06f3c,#8F5429)}
+aside .out svg{opacity:1}
+</style></head><body>
+<div id="root"></div><div id="modal"></div><div id="toasts"></div>
+<script>
+const LOGO=`<div class=logo><b>Zarawi</b></div>`;
+const $=s=>document.querySelector(s);
+let token=localStorage.zt||'',pend=null,cur='dashboard';
+const k=n=>'KES '+Number(n||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const api=async(p,o={})=>{const r=await fetch('/api/'+p,{method:o.method||(o.body?'POST':'GET'),headers:{'Content-Type':'application/json',...(token&&{Authorization:'Bearer '+token})},body:o.body&&JSON.stringify(o.body)});
+  const d=await r.json().catch(()=>({}));if(r.status===401&&token){logout();}if(!r.ok)throw new Error(d.error||'Something went wrong');return d};
+function toast(m,t=''){const e=document.createElement('div');e.className='toast '+t;e.innerHTML=t==='sim'?`<small>ZARAWI</small>${m}`:m;$('#toasts').append(e);setTimeout(()=>e.remove(),t==='sim'?20000:4500)}
+function bind(id,fn){$('#'+id).onsubmit=async e=>{e.preventDefault();try{await fn(Object.fromEntries(new FormData(e.target)))}catch(x){toast(x.message,'err')}}}
+const modal=h=>$('#modal').innerHTML=`<div class=mb><div class="card mc">${h}</div></div>`,closeM=()=>$('#modal').innerHTML='';
+const logout=()=>{token='';localStorage.removeItem('zt');auth('login')};
+const fld=(n,l,t='text',x='')=>`<label>${l}<input name=${n} type=${t} ${x}></label>`;
+
+/* ---------- Auth + 2FA ---------- */
+function auth(v){
+  const forms={
+    login:`<h2>Welcome back</h2><form id=f>${fld('email','Email','email','required')}${fld('password','Password','password','required')}<button class=btn>Continue</button><small>New here? <span class=link onclick="auth('register')">Create an account</span></small></form>`,
+    register:`<h2>Create your account</h2><form id=f>${fld('full_name','Full name','text','required')}${fld('email','Email','email','required')}${fld('phone','Phone (M-Pesa / SMS)','tel','required placeholder=0712345678')}${fld('password','Password','password','required placeholder="8+ chars, a number, a symbol"')}<button class=btn>Sign up</button><small>Have an account? <span class=link onclick="auth('login')">Log in</span></small></form>`,
+    otp:`<h2>Enter your code</h2><p class=mute style="margin-bottom:14px">We sent a 6-digit code by SMS and email. It expires in 5 minutes.</p><form id=f>${fld('code','6-digit code','text','required maxlength=6 inputmode=numeric autofocus')}<button class=btn>Verify and log in</button></form>`};
+  const tiles=[['01','Daily loss-limit lock','Hit your limit and Zarawi locks trade logging for the day, with a calm moment to reflect.'],['02','Risk-based sizing','Enter your stop-loss and risk percentage. Get the exact position size, capped to your balance.'],['03','Plain-language coaching','Spot revenge trading and growing position sizes early, with guidance by SMS and email.'],['04','Built for Kenya','Pay with M-Pesa, get alerts by SMS, and download PDF reports in KES.']];
+  const steps=[['1','Set your rules','Choose your risk per trade and your daily loss limit.'],['2','Log your trades','Open and close trades. Profit and loss is worked out for you.'],['3','Let Zarawi step in','When a bad day goes too far, the lock and the coaching kick in.']];
+  $('#root').innerHTML=`<div class=site>
+  <nav class=nv><div class=nvi>${LOGO}<div class=nl><a href="#features">Features</a><a href="#how">How it works</a><button class="btn sm" onclick="auth('login');scrollTo(0,0)">Log in</button><button class="btn sm rust" onclick="auth('register');scrollTo(0,0)">Get started</button></div></div></nav>
+  <header class=hr><div class=hri><div><span class=kick>FOR KENYAN RETAIL TRADERS</span><h1>Trade with discipline. Protect your <em>capital.</em></h1><p>Zarawi locks your account when a bad day goes too far, sizes every trade by your own risk rules, and coaches you in plain language over SMS and email.</p><div class=chips><span>M-Pesa billing</span><span>SMS alerts</span><span>2-step login</span></div></div><div class=authc>${forms[v]}</div></div></header>
+  <div class=stats><div class=sti><div><b>0.5-5%</b><span>RISK PER TRADE</span></div><div><b>5 min</b><span>2FA CODE WINDOW</span></div><div><b>3</b><span>REPORT PERIODS</span></div><div><b>KES 499</b><span>PER MONTH</span></div></div></div>
+  <section id=features class=sec><h2>Everything your capital needs</h2><p>Four tools that turn good intentions into enforced rules.</p><div class=ft>${tiles.map(t=>`<div><i>${t[0]}</i><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('')}</div></section>
+  <section id=how class=how><div class=hwi><h2>How it works</h2><div class=stp>${steps.map(t=>`<div><em>${t[0]}</em><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('')}</div></div></section>
+  <footer class=ftr>Zarawi is a capital-management tool. It does not provide licensed financial advice or trading signals.</footer></div>`;
+  bind('f',async d=>{
+    if(v==='register'){await api('auth/register',{body:d});toast('Account created. Please log in.');auth('login')}
+    else if(v==='login'){const r=await api('auth/login',{body:d});pend=r.user_id;toast(r.sim,'sim');auth('otp')}
+    else{const r=await api('auth/verify-otp',{body:{user_id:pend,code:d.code}});token=r.token;localStorage.zt=token;boot()}});
+}
+
+/* ---------- Shell ---------- */
+const NAV=[['dashboard','Ledger'],['log','Log Trade'],['sizer','Position Sizer'],['risk','Risk Settings'],['reports','Reports'],['sub','Subscription'],['coach','Coaching']];
+const I=p=>`<svg viewBox="0 0 24 24" width=18 height=18 fill=none stroke=currentColor stroke-width=1.8 stroke-linecap=round stroke-linejoin=round>${p}</svg>`;
+const IC={dashboard:I('<path d="M3 12l9-8 9 8v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),log:I('<circle cx=12 cy=12 r=9 /><path d="M12 8v8M8 12h8"/>'),sizer:I('<rect x=5 y=3 width=14 height=18 rx=2 /><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>'),risk:I('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'),reports:I('<path d="M5 20V10M12 20V4M19 20v-7"/>'),sub:I('<rect x=3 y=6 width=18 height=13 rx=2 /><path d="M3 11h18"/>'),coach:I('<path d="M4 5h16v11H9l-5 4z"/>')};
+const GR=[['OVERVIEW',['dashboard']],['TRADING',['log','sizer','risk']],['INSIGHTS',['reports','coach']],['ACCOUNT',['sub']]],CL={dashboard:'#6B8E5A',log:'#8F5429',sizer:'#b06f3c',risk:'#6B8E5A',reports:'#8F5429',coach:'#b06f3c',sub:'#E3D8C3'},LB=Object.fromEntries(NAV);
+function boot(){
+  $('#root').innerHTML=`<div class=app><aside>${LOGO}<div class=sn>${GR.map(g=>`<div class=gl>${g[0]}</div>${g[1].map(v=>`<a id=n-${v} style="--c:${CL[v]}" onclick="go('${v}')"><span class=ic>${IC[v]}</span><span>${LB[v]}</span></a>`).join('')}`).join('')}</div><div class=lim><small>DAILY LIMIT</small><b id=lt>-</b><div class=lb><i id=lm></i></div></div><div class=me><span class=av id=av></span><div><b id=nm></b><small>Trader</small></div></div><a class=out onclick="logout()">${I('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>')}<span>Log out</span></a></aside>
+  <div class=mn><header class=top><small>${new Date().toLocaleDateString('en-KE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small><div class=cp><span id=bn class=chip></span><span id=sb class="chip alt"></span><button class="btn sm alt" onclick="logout()">Log out</button></div></header><div id=view class=cont></div><p class=foot>Zarawi is a capital-management tool. It does not provide licensed financial advice or trading signals.</p></div></div>`;
+  go('dashboard');
+}
+async function banner(){
+  const s=await api('trades/meta/status'),p=Math.round(s.cumulative/s.limit*100),b=$('#bn');if(!b)return s;
+  b.className='chip'+(s.status==='locked'?' lock':'');b.textContent=s.status==='locked'?'Locked until tomorrow':`${p}% of daily limit used`;
+  $('#sb').textContent=s.sub_until?'Pro until '+s.sub_until:'No active plan';$('#lt').textContent=`${k(s.cumulative)} / ${k(s.limit)}`;$('#lm').style.width=Math.min(100,p)+'%';$('#lm').style.background=p>=100?'#ff9d8f':p>=60?'#e0b27a':'#9fbf8d';$('#nm').textContent=s.name;$('#av').textContent=s.name[0].toUpperCase();return s}
+async function go(v){cur=v;document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.id==='n-'+v));
+  try{await V[v]();await banner()}catch(x){toast(x.message,'err')}}
+const main=h=>$('#view').innerHTML=h;
+const card=(l,v,c='')=>`<div class=card><small>${l}</small><b class="${c}">${v}</b></div>`;
+function reflect(){modal(`<h2>Pause. Your daily limit is reached.</h2><p>Trading is locked until tomorrow. Before you step away, write one sentence about what happened today.</p><textarea id=rf rows=3 placeholder="What triggered these losses?" oninput="$('#rb').disabled=this.value.trim().length<15"></textarea><button id=rb class=btn disabled onclick="closeM();go('dashboard')">I have reflected</button>`)}
+function closeT(id){modal(`<h2>Close trade #${id}</h2><form id=cf>${fld('exit_price','Exit price','number','required step=any min=0 autofocus')}<button class=btn>Close and calculate P&amp;L</button></form><button class="btn alt" onclick="closeM()">Cancel</button>`);
+  bind('cf',async d=>{const r=await api(`trades/${id}/close`,{method:'PUT',body:d});closeM();toast(`P&L: ${k(r.pnl)}`,r.pnl<0?'err':'');
+    if(r.locked){toast(r.sim,'sim');await go('dashboard');reflect()}else go('dashboard')})}
+const spark=p=>{if(p.length<2)return '<p class=mute>Close two or more trades to see your equity curve.</p>';
+  const mn=Math.min(0,...p),mx=Math.max(0,...p),H=110,W=700,y=v=>H-8-(v-mn)/((mx-mn)||1)*(H-16),pts=p.map((v,i)=>`${(i/(p.length-1)*W).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:120px"><line x1=0 x2=${W} y1=${y(0)} y2=${y(0)} stroke="#e6e1d6" stroke-dasharray=4 /><polyline points="${pts}" fill=none stroke="${p.at(-1)<0?'#b3261e':'#2f6b4f'}" stroke-width=3 stroke-linejoin=round /></svg>`};
+
+/* ---------- Views ---------- */
+const pg=(t,s)=>`<div class=ph><h1>${t}</h1><p>${s}</p></div>`;
+const tip=(c,t,x)=>`<div class="tip ${c}"><h3>${t}</h3><p>${x}</p></div>`;
+const tbl=t=>t.length?`<div class=scroll><table><tr><th>#<th>Instrument<th>Market<th>Side<th>Entry<th>Size<th>Exit<th>P&amp;L<th></tr>${t.map(x=>`<tr><td>${x.id}<td>${x.instrument}<td>${x.market}<td>${x.direction}<td>${x.entry_price}<td>${x.position_size}<td>${x.exit_price??'-'}<td class="${x.pnl<0?'neg':x.pnl>0?'pos':''}">${x.pnl==null?'-':k(x.pnl)}<td>${x.status==='open'?`<button class="btn sm" onclick="closeT(${x.id})">Close</button>`:'<span class=pill>closed</span>'}</tr>`).join('')}</table></div>`:'<p class=mute>No trades yet. Log your first trade to get started.</p>';
+const V={};
+V.dashboard=async()=>{
+  const [t,s,cl]=await Promise.all([api('trades'),api('trades/meta/status'),api('coaching')]),c=t.filter(x=>x.status==='closed'),net=c.reduce((a,x)=>a+x.pnl,0),w=c.filter(x=>x.pnl>0).length;
+  const pct=Math.min(100,Math.round(s.cumulative/s.limit*100)),lk=s.status==='locked',C=2*Math.PI*52;let run=0;const pts=c.slice().reverse().map(x=>run+=x.pnl);
+  main(`<section class=wel><div><small>WELCOME BACK</small><h1>Hello, ${s.name.split(' ')[0]}</h1><p>${lk?'Your account is locked for today. Use the time to review your trades.':`You have ${k(Math.max(0,s.limit-s.cumulative))} of risk room left today.`}</p><div class=qa><button class=btn onclick="go('log')">Log a trade</button><button class="btn ghost" onclick="go('sizer')">Size a position</button></div></div>
+  <div class=ring><svg viewBox="0 0 120 120"><circle cx=60 cy=60 r=52 fill=none stroke="rgba(255,255,255,.16)" stroke-width=10 /><circle cx=60 cy=60 r=52 fill=none stroke="${lk?'#ff9d8f':'#e0b27a'}" stroke-width=10 stroke-linecap=round stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 60 60)" /></svg><div><b>${pct}%</b><small>of daily limit</small></div></div></section>
+  <div class=grid>${card('Net P&L',k(net),net<0?'neg':'pos')}${card('Win rate',c.length?Math.round(w/c.length*100)+'%':'n/a')}${card('Funded capital',k(s.capital))}${card('Trades logged',t.length)}</div>
+  <div class=two><div class=card><h2>Equity curve</h2>${spark(pts)}</div><div class=card><h2>Latest coaching</h2>${cl[0]?`<p class=msg>${cl[0].message}</p>`:'<p class=mute style="margin-bottom:12px">No guidance yet.</p>'}<button class="btn sm" onclick="go('coach')">Open coaching</button></div></div>
+  <div class=card><h2>Trade history</h2>${tbl(t)}</div>`)};
+V.log=async()=>{main(`${pg('Log a trade','Record each position as you open it. Close it later to lock in profit or loss.')}<div class=two><div class=card><form id=f>${fld('instrument','Instrument','text','required placeholder="EUR/USD, Safaricom, BTC"')}<label>Market<select name=market><option value=forex>Forex<option value=stocks>Stocks<option value=crypto>Crypto</select></label><label>Direction<select name=direction><option value=long>Long<option value=short>Short</select></label>${fld('entry_price','Entry price','number','required step=any min=0')}${fld('position_size','Position size','number','required step=any min=0')}${fld('stop_loss_price','Stop-loss price (optional)','number','step=any min=0')}<button class=btn>Open trade</button></form></div>${tip('olive','Always set a stop-loss','A stop-loss lets Zarawi measure your real risk and compare it with your daily limit.')}</div>`);
+  bind('f',async d=>{await api('trades',{body:d});toast('Trade opened. Close it from the Ledger when you exit.');go('dashboard')})};
+V.sizer=async()=>{const r=await api('risk');main(`${pg('Position sizer','Find out how big a trade can be for the risk you are willing to take.')}<div class=two><div class=card><form id=f>${fld('balance','Account balance (KES)','number',`required step=any value=${r.funded_capital||''}`)}${fld('risk_percent','Risk per trade (%)','number',`required step=any value=${r.risk_percent}`)}${fld('entry_price','Entry price','number','required step=any')}${fld('stop_loss_price','Stop-loss price','number','required step=any')}<button class=btn>Calculate</button></form><div id=out style="margin-top:16px"></div></div>${tip('rust','How it works','Position size = (balance x risk %) / stop-loss distance, capped to what your balance can afford.')}</div>`);
+  bind('f',async d=>{const x=await api('risk/position-size',{body:d});$('#out').innerHTML=`<div class=msg><small>Recommended position size</small><b style="font-size:28px;display:block">${x.size}</b><small>Risking ${k(x.risk_amount)} if your stop-loss is hit.</small>${x.capped?'<p class=neg>Capped to what your balance can afford.</p>':''}</div>`})};
+V.risk=async()=>{const r=await api('risk');main(`${pg('Risk settings','Set the rules Zarawi enforces for you.')}<div class=two><div class=card><form id=f>${fld('risk_percent','Risk per trade (0.5 to 5 %)','number',`required step=any value=${r.risk_percent}`)}${fld('daily_loss_limit','Daily loss limit (KES)','number',`required step=any value=${r.daily_loss_limit}`)}${fld('funded_capital','Funded capital (KES)','number',`step=any value=${r.funded_capital}`)}<button class=btn>Save rules</button></form></div>${tip('choco','Your rules, enforced','Zarawi locks trade logging the moment your daily loss reaches this limit, so pick a number you can live with.')}</div>`);
+  bind('f',async d=>{await api('risk',{method:'PUT',body:d});toast('Rules saved.');go('risk')})};
+V.reports=async(p='weekly')=>{const s=await api('reports/'+p);
+  main(`${pg('Reports','Performance summaries for the period you choose.')}<div class=tabs>${['weekly','biweekly','monthly'].map(x=>`<button class="btn ${x===p?'on':''}" onclick="V.reports('${x}').then(banner)">${x}</button>`).join('')}</div><div class=grid>${card('Total trades',s.total_trades)}${card('Win rate',s.win_rate+'%')}${card('Net P&L',k(s.net_pnl),s.net_pnl<0?'neg':'pos')}${card('Avg risk per trade',k(s.avg_risk))}</div><button class=btn onclick="pdf('${p}')">Download PDF</button>`)};
+async function pdf(p){try{const r=await fetch(`/api/reports/${p}/pdf`,{headers:{Authorization:'Bearer '+token}}),a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=`zarawi-${p}-report.pdf`;a.click()}catch(x){toast(x.message,'err')}}
+V.sub=async()=>{const s=await api('subscription'),on=s.status==='success';
+  main(`${pg('Subscription','Keep your access active with a simple M-Pesa payment.')}<div class=two><div class=card><h2>Zarawi Pro | KES 499 / month</h2>${on?`<span class="pill ok">Active until ${s.period_end}</span><p class=mute style="margin:10px 0">Receipt ${s.receipt||'to follow'}</p>`:'<span class=pill>No active plan</span><p style="margin:10px 0"></p>'}<form id=f>${fld('phone','M-Pesa number','tel','required placeholder=0712345678')}<button class=btn>${on?'Renew':'Pay'} with M-Pesa</button></form><p id=ps class=mute style="margin-top:12px"></p></div>${tip('beige','Pay with M-Pesa','You will get an STK push prompt on your phone. Enter your PIN to confirm. Confirmation arrives by SMS and email.')}</div>`);
+  bind('f',async d=>{const r=await api('subscription/pay',{body:d});$('#ps').textContent=r.message;toast(`STK push sent to ${d.phone}`,'sim');
+    const t=setInterval(async()=>{const x=await api('subscription/'+r.id);if(x.status!=='pending'){clearInterval(t);toast(x.status==='success'?`Payment received. Receipt ${x.receipt||'to follow'}`:'Payment failed. Please retry.',x.status==='success'?'':'err');go('sub')}},1000)});
+  const list=(await api('payments')).filter(p=>p.invoice_no);
+  if(list.length&&cur==='sub'){const c=document.createElement('div');c.className='card';c.style.marginTop='16px';
+    const b=(p,k)=>`<button class=btn onclick="doc(${p.id},'${k}','${p.invoice_no}')">${k==='invoice'?'Invoice':'Receipt'} PDF</button>`;
+    c.innerHTML='<h2>Payment history</h2>'+list.map(p=>`<p style="margin:12px 0">${p.invoice_no} | KES ${p.amount} | ${p.status} &nbsp; ${b(p,'invoice')} ${p.status==='success'?b(p,'receipt'):''}</p>`).join('');
+    $('#f').closest('.two').after(c)}};
+async function doc(id,k,n){try{const r=await fetch(`/api/subscription/${id}/${k}.pdf`,{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw new Error('Document not available');const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=`${k}-${n}.pdf`;a.click()}catch(x){toast(x.message,'err')}}
+V.coach=async()=>{const l=await api('coaching');main(`${pg('Coaching','Plain-language guidance built from your own trades.')}<button class=btn onclick="gen()">Generate new guidance</button><div style="margin-top:20px">${l.map(x=>`<div class=card><small>${new Date(x.created_at+'Z').toLocaleString()}</small><p class=msg style="margin-top:8px">${x.message}</p></div>`).join('')||'<p class=mute>No guidance yet.</p>'}</div>`)};
+async function gen(){try{const r=await api('coaching',{method:'POST',body:{}});toast(r.message,'sim');go('coach')}catch(x){toast(x.message,'err')}}
+
+token?boot():auth('login');
+</script></body></html>
